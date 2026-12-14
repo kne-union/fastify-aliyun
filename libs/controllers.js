@@ -9,6 +9,7 @@ module.exports = fp(async (fastify, options) => {
     {
       onRequest: options.createAuthenticate('nls:getToken'),
       schema: {
+        'x-mcp-deny': true,
         tags: [TAG],
         summary: '获取智能语音访问令牌',
         description: '用配置的 AccessKey 调用阿里云 CreateToken 获取 NLS 令牌，令牌在过期前缓存复用；供前端直连阿里云语音服务',
@@ -29,6 +30,7 @@ module.exports = fp(async (fastify, options) => {
     {
       onRequest: options.createAuthenticate('nls:tts'),
       schema: {
+        'x-mcp-deny': true,
         tags: [TAG],
         summary: '语音合成',
         description: '调用阿里云语音合成把文本转为 wav 音频，并通过 fastify-file-manager 保存为文件记录；合成失败时返回阿里云的错误信息',
