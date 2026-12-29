@@ -68,6 +68,8 @@ fastify-aliyun插件在Fastify实例上注册了`aliyun`命名空间，提供以
 | downloadFile | 下载文件 | objectName, localPath | Promise<void> |
 | getFileStream | 获取文件流 | objectName | Promise<Readable> |
 | getFileLink | 获取文件链接 | objectName, options | string |
+| deleteFile | 删除文件，对象不存在视为成功 | { filename } | Promise<void> |
+| deleteFiles | 批量删除文件 | { filenames } | Promise<{ deleted: string[], failed: { filename: string, message: string }[] }> |
 
 ### 使用示例
 
